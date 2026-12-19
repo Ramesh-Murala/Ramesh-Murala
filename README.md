@@ -10,11 +10,16 @@ This GitHub collects independent projects and reproducible experiments. Each rep
 
 ## Featured: LLM Observatory
 
-**Same average, different release decision.** In a synthetic integration test from a separate repository, both evaluation reports scored 50%. The [passing candidate](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630255) passed CI. The [candidate with a broken citation](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630191) was blocked because a critical case regressed.
+**A broken citation can slip through when CI only checks the average score.** I built LLM Observatory to compare saved evaluation reports case by case and block releases when a critical case regresses. It runs as a Python CLI or GitHub Action without rerunning models or needing API keys.
 
-The Python CLI and GitHub Action compare saved evaluation reports without rerunning models or requiring API keys. The HTML report shows which cases changed without including raw prompts or responses.
+| Synthetic test from my Structured Output Agent repo | Baseline → candidate | CI result |
+|---|---|---|
+| Critical citation still passes | 50% → 50% | [Pass](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630255) |
+| Critical citation breaks | 50% → 50% | [Blocked](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630191) |
 
-[View v0.1.0 and installation instructions](https://github.com/Ramesh-Murala/LLM-Observatory/releases/tag/v0.1.0)
+The result shows that the release gate catches a regression the average misses. It does not measure live model quality. Both runs produced HTML reports without exposing raw prompts or responses.
+
+[Release and install instructions](https://github.com/Ramesh-Murala/LLM-Observatory/releases/tag/v0.1.0) · [Two-minute dashboard walkthrough](https://github.com/Ramesh-Murala/LLM-Observatory#a-two-minute-walkthrough)
 
 ## Selected engineering projects
 
