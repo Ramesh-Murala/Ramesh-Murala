@@ -1,53 +1,52 @@
 # Ramesh Murala
 
-**AI / Machine Learning Engineer · Python APIs · Retrieval · ML Systems**
+**Applied AI Engineer | Production RAG, LLM Evaluation, Agent Reliability | Python, AWS**
 
-I build services around machine learning and language models, with a focus on validation, retrieval quality, failure handling, and cloud deployment. My background spans backend engineering, applied ML, and AWS infrastructure.
-
-This GitHub collects independent projects and reproducible experiments. Each repository separates implemented behavior from deployment work and states what its evaluation does—and does not—measure.
+I build AI applications where retrieval quality, model output, and operational reliability all matter. My background in Python services and AWS infrastructure informs how I approach LLM systems: establish the contract, handle failure explicitly, and measure results before shipping.
 
 [Portfolio](https://ramesh-portfolio-steel.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/venkata-sri-sai-ramesh-murala-29b061175) · [Email](mailto:venkatasrisairameshmurala@gmail.com)
 
-## Featured: LLM Observatory
+## Selected engineering work
 
-**A broken citation can slip through when CI only checks the average score.** I built LLM Observatory to compare saved evaluation reports case by case and block releases when a critical case regresses. It runs as a Python CLI or GitHub Action without rerunning models or needing API keys.
+### [LLM Observatory](https://github.com/Ramesh-Murala/LLM-Observatory) — evaluation and release integrity
 
-| Synthetic test from my Structured Output Agent repo | Baseline → candidate | CI result |
-|---|---|---|
-| Critical citation still passes | 50% → 50% | [Pass](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630255) |
-| Critical citation breaks | 50% → 50% | [Blocked](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630191) |
+A Python CLI, GitHub Action and local evaluation workspace for preventing critical regressions from slipping into production.
 
-The result shows that the release gate catches a regression the average misses. It does not measure live model quality. Both runs produced HTML reports without exposing raw prompts or responses.
+- **Release regression:** two synthetic candidates score 90%. A style-only regression passes; a critical citation regression blocks. The same aggregate score can lead to different release decisions. [Reproduce the release demo](https://github.com/Ramesh-Murala/LLM-Observatory#60-second-release-demo).
+- **Evaluator coverage:** independently reproduced a reported Google ADK 2.17.1 scoring issue using the actual SDK and a scripted judge. One valid judgment and one judge error produced a 100% score at 50% coverage. Added a fail-closed coverage gate that blocks incomplete evaluations. [Implementation and 73 passing tests](https://github.com/Ramesh-Murala/LLM-Observatory/pull/4) · [Public technical comment on Google ADK #8838](https://github.com/google/adk-python/issues/8838#issuecomment-7961284819).
 
-[Release and install instructions](https://github.com/Ramesh-Murala/LLM-Observatory/releases/tag/v0.1.0) · [Two-minute dashboard walkthrough](https://github.com/Ramesh-Murala/LLM-Observatory#a-two-minute-walkthrough)
+The ADK change is a standalone mitigation, not an upstream SDK fix. The examples test release decisions, not live model accuracy.
 
-## Selected engineering projects
+[Install and release](https://github.com/Ramesh-Murala/LLM-Observatory/releases/tag/v0.1.0) · [Architecture](https://github.com/Ramesh-Murala/LLM-Observatory/blob/main/docs/architecture.md) · [CI](https://github.com/Ramesh-Murala/LLM-Observatory/actions/workflows/quality.yml)
 
-| Project | Problem and implementation | Evidence to inspect |
-|---|---|---|
-| [Structured Output Agent](https://github.com/Ramesh-Murala/Structured-Output-Agent) | Make LLM responses usable by typed APIs: Pydantic validation, corrective retries, a shared deadline, and metadata-only failure logs | [Try live demo](https://structured-output-agent-demo.rameshmurala10.chatgpt.site/), API/failure-path tests, CI, scripted fault-injection evaluation |
-| [RAG Agent with Citation Validation](https://github.com/Ramesh-Murala/RAG-Agent-with-Citation) | Check retrieved-source attribution and quoted evidence; abstain on missing context and retry invalid citations | Recall@3/MRR@3 fixture, citation-integrity tests, documented semantic limitations |
-| [Healthcare MLOps Simulation](https://github.com/Ramesh-Murala/healthcare-mlops-pipeline) | Connect synthetic data generation, model comparison, MLflow tracking, FastAPI serving, and batch scoring | Reproducible training, synthetic evaluation, API tests, container checks |
-| [AgentShield Lab](https://github.com/Ramesh-Murala/Agent-Shield-Lab) | Python scanner and FastAPI service for prompt-injection signals in untrusted agent inputs; normalize Unicode, highlight evidence, and withhold flagged text through an integration gate | [Explore Python scan examples](https://agent-shield-lab.rameshmurala10.chatgpt.site/), local Python API, CI, reproducible 56-case evaluation with reported misses and false alarms |
+### [Agent Reliability Bench](https://github.com/Ramesh-Murala/agent-reliability-bench) — state-based agent testing
 
-## How I approach AI engineering
+A reproducible support-ticket workflow running through real OpenAI Agents SDK and Google ADK runners. The tests verify the effect in the ticket store, rather than assuming an agent's final answer is correct.
 
-- Define the API contract and failure behavior before adding a model.
-- Compare against a simple baseline and keep evaluation inputs reproducible.
-- Separate schema correctness, retrieval relevance, and factual accuracy.
-- Make unavailable dependencies and exhausted retries visible to callers.
-- Document design trade-offs and the work required before deployment.
+| Scenario | Expected persisted state |
+|---|---|
+| Normal execution | 1 ticket |
+| Timeout after saving, then retry | 1 ticket |
+| Human denies approval | 0 tickets |
+| Deduplication disabled | 2 tickets; regression test fails |
+
+Both SDKs are exercised with scripted responses and mock application logic; the results do not claim an SDK bug or production adoption. [Quickstart and test matrix](https://github.com/Ramesh-Murala/agent-reliability-bench#quickstart) · [CI](https://github.com/Ramesh-Murala/agent-reliability-bench/actions/workflows/bench.yml)
+
+## Other projects
+
+| Project | Engineering focus |
+|---|---|
+| [Structured Output Agent](https://github.com/Ramesh-Murala/Structured-Output-Agent) | Typed API responses, Pydantic validation, bounded retries and failure reporting. [Live demo](https://structured-output-agent-demo.rameshmurala10.chatgpt.site/) |
+| [RAG Agent with Citation Validation](https://github.com/Ramesh-Murala/RAG-Agent-with-Citation) | Retrieval quality, quoted-source attribution, citation validation and abstention; Recall@3/MRR@3 fixture. |
+| [Healthcare MLOps Simulation](https://github.com/Ramesh-Murala/healthcare-mlops-pipeline) | Synthetic data, model comparison, MLflow, FastAPI serving and batch scoring. |
+| [AgentShield Lab](https://github.com/Ramesh-Murala/Agent-Shield-Lab) | Prompt-injection signal scanning, Unicode normalization and evidence; documented misses and false alarms. [Demo](https://agent-shield-lab.rameshmurala10.chatgpt.site/) |
 
 ## Technical focus
 
-**Application engineering:** Python, SQL, FastAPI, Pydantic, automated testing, Docker, GitHub Actions.
+- **Applied AI:** RAG, retrieval and reranking, LLM evaluation, structured output, agent workflows.
+- **Software engineering:** Python, FastAPI, Pydantic, SQL, automated testing, Docker and CI/CD.
+- **Cloud and ML systems:** AWS (SageMaker, ECS, Lambda, S3, CloudWatch), scikit-learn and MLflow.
 
-**AI and ML:** retrieval-augmented generation, structured output, NLP, scikit-learn, evaluation, MLflow.
+These are independent public implementations and reproducible experiments; their READMEs explain the evidence, deployment status and limitations. I'm interested in building dependable AI systems that solve real operational problems.
 
-**Cloud experience:** AWS inference services and data infrastructure, including SageMaker, ECS, Lambda, S3, and CloudWatch. The public projects above are independent implementations; their READMEs describe what is deployed and what was tested with fixtures.
-
-## Additional work
-
-[ML application prototypes](https://github.com/Ramesh-Murala/ml-saas-portfolio) explore API/frontend integration with explicitly documented mocks and baselines. They are supporting examples, separate from the selected projects above.
-
-I’m interested in AI engineering and ML platform roles where reliable backend systems and measurable model behavior matter.
+[Additional ML application prototypes](https://github.com/Ramesh-Murala/ml-saas-portfolio)
